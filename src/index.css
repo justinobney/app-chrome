@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * The gallery ships the Obney warm-cream theme so harvested chrome renders the
+ * way it does in the decks. Components themselves depend ONLY on the shadcn
+ * standard tokens below — never on `--highlight` / `--success`, which are
+ * workshops-hub extensions that other consumers may not define.
+ */
+@layer base {
+  :root {
+    --background: 40 33% 96%;
+    --foreground: 24 10% 10%;
+
+    --card: 40 20% 98%;
+    --card-foreground: 24 10% 10%;
+
+    --popover: 40 20% 98%;
+    --popover-foreground: 24 10% 10%;
+
+    --primary: 24 10% 15%;
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 40 15% 92%;
+    --secondary-foreground: 24 10% 15%;
+
+    --muted: 40 10% 90%;
+    --muted-foreground: 24 5% 45%;
+
+    --accent: 25 40% 88%;
+    --accent-foreground: 24 10% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 10% 85%;
+    --input: 30 10% 88%;
+    --ring: 24 10% 15%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 10% 11%;
+    --foreground: 30 15% 90%;
+
+    --card: 220 10% 14%;
+    --card-foreground: 30 15% 90%;
+
+    --popover: 220 10% 14%;
+    --popover-foreground: 30 15% 90%;
+
+    --primary: 30 15% 90%;
+    --primary-foreground: 220 10% 11%;
+
+    --secondary: 220 8% 18%;
+    --secondary-foreground: 30 15% 90%;
+
+    --muted: 220 8% 20%;
+    --muted-foreground: 30 10% 55%;
+
+    --accent: 220 10% 18%;
+    --accent-foreground: 30 15% 90%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 30 15% 90%;
+
+    --border: 220 8% 22%;
+    --input: 220 8% 22%;
+    --ring: 30 15% 90%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}

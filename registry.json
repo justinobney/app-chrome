@@ -1,0 +1,715 @@
+{
+  "name": "app-chrome",
+  "version": "0.1.0",
+  "description": "Copy-in registry of realistic app-chrome mockups for slide decks and vision sites.",
+  "target": {
+    "framework": "react",
+    "react": "^18.3.1",
+    "styling": "tailwindcss ^3.4",
+    "icons": "lucide-react ^0.462",
+    "requires": [
+      "A `cn` helper at @/lib/utils (clsx + tailwind-merge)",
+      "shadcn standard CSS tokens: background, foreground, card, popover, muted, border, input, ring, destructive"
+    ],
+    "doesNotRequire": [
+      "The workshops-hub `--highlight` and `--success` tokens — no chrome here uses them"
+    ]
+  },
+  "shared": [
+    {
+      "path": "registry/_shared/accent.ts",
+      "description": "The accent colour map every chrome reads from. Copy this once, then any chrome you want."
+    },
+    {
+      "path": "registry/_shared/googleAppBar.tsx",
+      "description": "Title/menu/toolbar header shared by google-docs and google-sheets. Copy once if you use either."
+    },
+    {
+      "path": "registry/_shared/agentAppShell.tsx",
+      "description": "Desktop-app skeleton (window controls, sidebar, main column, right panel) shared by claude-desktop and codex-app."
+    },
+    {
+      "path": "registry/_shared/people.tsx",
+      "description": "Participant colour, initials and Avatar, shared by meeting-recap and video-call. Copy once if you use either."
+    }
+  ],
+  "items": [
+    {
+      "name": "obsidian-note",
+      "app": "Obsidian",
+      "group": "Knowledge & notes",
+      "title": "Obsidian note pane",
+      "description": "Markdown note with a Source/Preview toggle, GFM tables, tasks, and [[wikilinks]].",
+      "interactivity": "interactive",
+      "files": [
+        "registry/obsidian-note/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/WhatIfScene.tsx"
+    },
+    {
+      "name": "audio-briefing",
+      "app": "Fireflies / Plaud",
+      "group": "Meetings & audio",
+      "title": "Audio player with timed transcript",
+      "description": "Simulated playback: waveform, scrub-to-seek, and a transcript that reveals on a timeline.",
+      "interactivity": "animated",
+      "files": [
+        "registry/audio-briefing/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/WhatIfScene.tsx"
+    },
+    {
+      "name": "calendar-day",
+      "app": "Google Calendar",
+      "group": "Google",
+      "title": "Calendar day grid",
+      "description": "Hour gutter with events positioned and sized by real times, plus a hover detail card.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/calendar-day/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/mockups/CalendarMockup.tsx"
+    },
+    {
+      "name": "agenda-list",
+      "app": "Google Calendar",
+      "group": "Google",
+      "title": "Day agenda list",
+      "description": "Stacked event list with colour bars and an 'uncertain event' state. Legible at distance.",
+      "interactivity": "static",
+      "files": [
+        "registry/agenda-list/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/MorningChaosScene.tsx"
+    },
+    {
+      "name": "notification-inbox",
+      "app": "Notification centre",
+      "group": "Comms & tracking",
+      "title": "Notification panel",
+      "description": "Unread badge and typed notification rows (calendar, email, reminder, message, alert).",
+      "interactivity": "static",
+      "files": [
+        "registry/notification-inbox/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/MorningChaosScene.tsx"
+    },
+    {
+      "name": "transcript-list",
+      "app": "Fireflies / Otter",
+      "group": "Meetings & audio",
+      "title": "Recent recordings list",
+      "description": "Meeting-recorder list with duration, attendee count, badges, and a not-connected state.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/transcript-list/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/mockups/TranscriptListMockup.tsx"
+    },
+    {
+      "name": "terminal-narrative",
+      "app": "Terminal",
+      "group": "Developer tools",
+      "title": "Terminal (narrative)",
+      "description": "Typed line list revealed on a timer: commands, output, results, progress bars, status lines.",
+      "interactivity": "animated",
+      "files": [
+        "registry/terminal-narrative/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub programming-llms + ai-assisted-coding theday/mockups/TerminalMockup.tsx (2 drifted copies)"
+    },
+    {
+      "name": "terminal-command",
+      "app": "Terminal",
+      "group": "Developer tools",
+      "title": "Terminal (instructional)",
+      "description": "One command to run, with copy-to-clipboard, OS-appropriate prompt, and run status.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/terminal-command/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant + programming-llms setup/TerminalMockup.tsx (2 drifted copies)"
+    },
+    {
+      "name": "code-editor",
+      "app": "VS Code",
+      "group": "Developer tools",
+      "title": "Code editor",
+      "description": "Traffic lights, tab strip, gutter, added/removed/highlight line states, optional minimap.",
+      "interactivity": "static",
+      "files": [
+        "registry/code-editor/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assisted-coding/components/theday/mockups/EditorMockup.tsx"
+    },
+    {
+      "name": "pr-diff",
+      "app": "GitHub",
+      "group": "Developer tools",
+      "title": "Pull request diff",
+      "description": "PR header, derived stats bar, changed-file list, optional inline diff, checks footer.",
+      "interactivity": "static",
+      "files": [
+        "registry/pr-diff/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assisted-coding/components/theday/mockups/PRDiffMockup.tsx"
+    },
+    {
+      "name": "slack-channel",
+      "app": "Slack",
+      "group": "Comms & tracking",
+      "title": "Slack channel",
+      "description": "Channel header and messages with avatars, reactions, and thread reply counts.",
+      "interactivity": "animated",
+      "files": [
+        "registry/slack-channel/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub programming-llms/components/theday/mockups/SlackMockup.tsx"
+    },
+    {
+      "name": "obsidian-vault-tree",
+      "app": "Obsidian",
+      "group": "Knowledge & notes",
+      "title": "Obsidian vault tree",
+      "description": "File tree with a staged reveal — folders and files appear as `stage` advances.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/obsidian-vault-tree/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/mockups/ProgressiveVault.tsx"
+    },
+    {
+      "name": "skill-file",
+      "app": "Instruction file",
+      "group": "Developer tools",
+      "title": "Instruction file with connected tools",
+      "description": "Instruction steps cross-highlighted against a connected-tools rail, both directions. Not any one product's chrome.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/skill-file/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/RealSystemScene.tsx"
+    },
+    {
+      "name": "google-docs",
+      "app": "Google Docs",
+      "group": "Google",
+      "title": "Google Docs page",
+      "description": "App bar, formatting toolbar, ruler, white page, and collaborator presence chips.",
+      "interactivity": "static",
+      "files": [
+        "registry/google-docs/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/googleAppBar.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "google-sheets",
+      "app": "Google Sheets",
+      "group": "Google",
+      "title": "Google Sheets grid",
+      "description": "Formula bar with name box, column/row headers, and a selected cell with its fill handle.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/google-sheets/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/googleAppBar.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "google-drive",
+      "app": "Google Drive",
+      "group": "Google",
+      "title": "Google Drive browser",
+      "description": "File list or grid with typed icons. `depth` gives the nested view; omit it for a flat mess.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/google-drive/chrome.tsx"
+      ],
+      "harvestedFrom": "workshops-hub ai-assistant/components/theday/scenes/MemoryIntroScene.tsx"
+    },
+    {
+      "name": "gmail-inbox",
+      "app": "Gmail",
+      "group": "Google",
+      "title": "Gmail thread list",
+      "description": "Sender/subject/snippet rows with unread weighting, stars, category tabs.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/gmail-inbox/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "linear-issue",
+      "app": "Linear",
+      "group": "Comms & tracking",
+      "title": "Linear issue",
+      "description": "Issue view with status, priority, assignee, labels, description, and sub-issue progress.",
+      "interactivity": "static",
+      "files": [
+        "registry/linear-issue/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "browser-window",
+      "app": "Browser",
+      "group": "Frames",
+      "title": "Browser window",
+      "description": "Address bar and tab strip that wraps any other chrome to make it read as a web app.",
+      "interactivity": "static",
+      "files": [
+        "registry/browser-window/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "photoshop",
+      "app": "Adobe Photoshop",
+      "group": "Creative",
+      "title": "Photoshop (simplified)",
+      "description": "Menu bar, tool rail, rulers, dark canvas with your artboard as children, and a Layers panel with nested groups and live eye toggles.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/photoshop/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new"
+    },
+    {
+      "name": "claude-desktop",
+      "app": "Claude",
+      "group": "Anthropic",
+      "title": "Claude desktop app",
+      "description": "Sidebar, conversation with tool-activity lines and artifact cards, composer — plus the Cowork panel (Progress / Outputs / Context).",
+      "interactivity": "static",
+      "files": [
+        "registry/claude-desktop/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/agentAppShell.tsx"
+      ],
+      "harvestedFrom": "net-new (from user screenshots)"
+    },
+    {
+      "name": "codex-app",
+      "app": "Codex",
+      "group": "OpenAI",
+      "title": "Codex desktop app",
+      "description": "Project-tree sidebar, 'What should we work on?' suggestion cards, composer with working directory and access level.",
+      "interactivity": "static",
+      "files": [
+        "registry/codex-app/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/agentAppShell.tsx"
+      ],
+      "harvestedFrom": "net-new (from user screenshots)"
+    },
+    {
+      "name": "claude-design",
+      "app": "Claude Design",
+      "group": "Anthropic",
+      "title": "Claude Design home",
+      "description": "'What should we create?' prompt with design-system / template / model selectors, template gallery, project table.",
+      "interactivity": "static",
+      "files": [
+        "registry/claude-design/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new (from user screenshots)"
+    },
+    {
+      "name": "claude-design-canvas",
+      "app": "Claude Design",
+      "group": "Anthropic",
+      "title": "Claude Design canvas",
+      "description": "Split view: chat rail with collapsible tool blocks on the left, artboard canvas with zoom/present/share on the right.",
+      "interactivity": "static",
+      "files": [
+        "registry/claude-design-canvas/chrome.tsx"
+      ],
+      "harvestedFrom": "net-new (from user screenshots)"
+    },
+    {
+      "name": "meeting-recap",
+      "app": "Fireflies / Fathom",
+      "group": "Meetings & audio",
+      "title": "Meeting recap workspace",
+      "description": "Insights rail, summary column and transcript panel over one recording, with a scrub bar.",
+      "interactivity": "interactive",
+      "files": [
+        "registry/meeting-recap/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — the detail view transcript-list implies"
+    },
+    {
+      "name": "video-call",
+      "app": "Google Meet",
+      "group": "Meetings & audio",
+      "title": "Video call with notetaker bot",
+      "description": "Participant tiles and a people panel that show the recording bot as clearly not a person.",
+      "interactivity": "static",
+      "files": [
+        "registry/video-call/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — no deck had a call frame"
+    },
+    {
+      "name": "recorder-device",
+      "app": "Plaud Note",
+      "group": "Meetings & audio",
+      "title": "Pocket voice recorder",
+      "description": "CSS-drawn recorder card: slide cover, one button, status strip with level meter and battery.",
+      "interactivity": "static",
+      "files": [
+        "registry/recorder-device/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the registry's first hardware entry"
+    },
+    {
+      "name": "agent-approval",
+      "app": "Claude Code",
+      "group": "Anthropic",
+      "title": "Agent approval gate",
+      "interactivity": "interactive",
+      "description": "Agent CLI stopped at a confirmation: narration, a stack of proposals, one live [y/n].",
+      "files": [
+        "registry/agent-approval/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — decks had agents narrating but never pausing"
+    },
+    {
+      "name": "obsidian-workspace",
+      "app": "Obsidian",
+      "group": "Knowledge & notes",
+      "title": "Vault window with rail and note",
+      "interactivity": "interactive",
+      "description": "One window holding the file rail and the note pane, composed from the two standalone entries.",
+      "files": [
+        "registry/obsidian-workspace/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the pairing obsidian-vault-tree already promised"
+    },
+    {
+      "name": "notion-workspace",
+      "app": "Notion",
+      "group": "Knowledge & notes",
+      "title": "Notion workspace",
+      "interactivity": "interactive",
+      "description": "Nested page sidebar beside a block canvas: emoji icons, properties, callouts, inline database.",
+      "files": [
+        "registry/notion-workspace/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts",
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — the registry had only one second-brain model"
+    },
+    {
+      "name": "crm-record",
+      "app": "Attio",
+      "group": "Comms & tracking",
+      "title": "CRM record",
+      "interactivity": "static",
+      "description": "Identity header, pipeline bar, properties rail and an activity timeline that marks automated entries.",
+      "files": [
+        "registry/crm-record/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts",
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — the business home for a learning, modelled zero times before"
+    },
+    {
+      "name": "phone-frame",
+      "app": "iOS phone",
+      "group": "Frames",
+      "title": "Phone device frame",
+      "interactivity": "static",
+      "description": "Content-agnostic phone wrapper (island, status bar, home indicator); demo shows lock screen + iMessage.",
+      "files": [
+        "registry/phone-frame/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the missing device category"
+    },
+    {
+      "name": "assistant-widget",
+      "app": "In-product AI",
+      "group": "AI building blocks",
+      "title": "In-product AI assistant",
+      "interactivity": "interactive",
+      "description": "Launcher bubble + chat panel — AI as a feature inside someone else's product.",
+      "files": [
+        "registry/assistant-widget/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — AI-as-a-feature, the axis-2 gap"
+    },
+    {
+      "name": "ai-playground",
+      "app": "Model console",
+      "group": "AI building blocks",
+      "title": "Model playground",
+      "interactivity": "static",
+      "description": "System prompt, message turns and a parameters rail with Run / Get code — the console shape.",
+      "files": [
+        "registry/ai-playground/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the canonical axis-2 surface"
+    },
+    {
+      "name": "eink-display",
+      "app": "E-ink display",
+      "group": "Frames",
+      "title": "Ambient e-ink briefing",
+      "interactivity": "static",
+      "description": "Greyscale always-on panel the agent refreshes — the glanceable third ambient surface.",
+      "files": [
+        "registry/eink-display/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the registry's first colourless surface"
+    },
+    {
+      "name": "automation-flow",
+      "app": "Zapier / n8n",
+      "group": "AI building blocks",
+      "title": "Automation flow",
+      "interactivity": "interactive",
+      "description": "Trigger→action step stack with a first-class AI step; edit vs running modes.",
+      "files": [
+        "registry/automation-flow/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts",
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — supersedes the connections-grid idea"
+    },
+    {
+      "name": "eval-runner",
+      "app": "LLM eval harness",
+      "group": "AI building blocks",
+      "title": "Eval runner",
+      "interactivity": "interactive",
+      "description": "Pass/fail table for model outputs with a derived summary; a table, not a chart.",
+      "files": [
+        "registry/eval-runner/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the eval discipline, unmodelled"
+    },
+    {
+      "name": "media-player",
+      "app": "Spotify",
+      "group": "Meetings & audio",
+      "title": "Now-playing media player",
+      "interactivity": "static",
+      "description": "Artwork, scrubber, transport and queue — the consumer form of AI-generated audio.",
+      "files": [
+        "registry/media-player/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the full-screen twin of audio-briefing"
+    },
+    {
+      "name": "notebooklm",
+      "app": "NotebookLM",
+      "group": "Knowledge & notes",
+      "title": "Grounded research notebook",
+      "interactivity": "static",
+      "description": "Sources rail, chat grounded with citations, and a Studio audio overview.",
+      "files": [
+        "registry/notebooklm/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — a grounded-research class beside the note-taking one"
+    },
+    {
+      "name": "elevenlabs",
+      "app": "ElevenLabs",
+      "group": "Generative AI",
+      "title": "Text-to-speech studio",
+      "interactivity": "static",
+      "description": "Script, voice selector, settings and generated clips with waveforms.",
+      "files": [
+        "registry/elevenlabs/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the tool that generates the brief's voice"
+    },
+    {
+      "name": "heygen",
+      "app": "HeyGen / Synthesia",
+      "group": "Generative AI",
+      "title": "AI avatar video generator",
+      "interactivity": "static",
+      "description": "Video canvas with a presenter, script, avatar/voice selectors and a scene strip.",
+      "files": [
+        "registry/heygen/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/people.tsx"
+      ],
+      "harvestedFrom": "new — generative video"
+    },
+    {
+      "name": "vision-detect",
+      "app": "Object detection",
+      "group": "Computer vision",
+      "title": "Bounding-box detection viewer",
+      "interactivity": "interactive",
+      "description": "An image with labelled boxes + confidence and a detections list, cross-highlighted.",
+      "files": [
+        "registry/vision-detect/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the canonical 'AI sees' image"
+    },
+    {
+      "name": "doc-extract",
+      "app": "Document AI",
+      "group": "Computer vision",
+      "title": "Document field extraction",
+      "interactivity": "interactive",
+      "description": "A doc with highlighted regions mapped to structured fields, region↔field cross-highlight.",
+      "files": [
+        "registry/doc-extract/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the visual extraction pipeline into crm-record"
+    },
+    {
+      "name": "vision-playground",
+      "app": "Vision console",
+      "group": "Computer vision",
+      "title": "Vision model playground",
+      "interactivity": "static",
+      "description": "Image + prompt in, structured output + params out — ai-playground for pixels.",
+      "files": [
+        "registry/vision-playground/chrome.tsx"
+      ],
+      "sharedDeps": [
+        "registry/_shared/accent.ts"
+      ],
+      "harvestedFrom": "new — the vision console"
+    },
+    {
+      "name": "whiteboard",
+      "app": "FigJam / tldraw",
+      "group": "Creative",
+      "title": "Collaborative whiteboard",
+      "interactivity": "static",
+      "description": "Sticky notes, connectors and collaborator cursors on a dotted canvas, with an AI-drawn cluster.",
+      "files": [
+        "registry/whiteboard/chrome.tsx"
+      ],
+      "harvestedFrom": "new — the missing freeform canvas"
+    },
+    {
+      "name": "voice-orb",
+      "app": "Voice-mode AI",
+      "group": "Generative AI",
+      "title": "Realtime voice assistant",
+      "interactivity": "static",
+      "description": "Glowing state-driven orb, live transcript and a call bar — the 'just talk to it' surface.",
+      "files": [
+        "registry/voice-orb/chrome.tsx"
+      ],
+      "harvestedFrom": "new — completes the audio/voice arc"
+    },
+    {
+      "name": "event-model",
+      "app": "Event Modeling",
+      "group": "Knowledge & notes",
+      "title": "Event model board",
+      "interactivity": "interactive",
+      "description": "Four-lane Event Modeling board — screens, commands, events, read models across a left-to-right timeline, with typed cards, guards, gap chips and a connected-node cross-highlight.",
+      "files": [
+        "registry/event-model/chrome.tsx"
+      ],
+      "harvestedFrom": "new — grounded in silo's studio Event Model board (SB-11) + two Event Model artifacts"
+    },
+    {
+      "name": "event-model-canvas",
+      "app": "Event Modeling",
+      "group": "Knowledge & notes",
+      "title": "Event model canvas",
+      "interactivity": "interactive",
+      "description": "The FigJam/infinite-canvas rendering of an Event Modeling board — freeform stickies, wireframe screens, gear automations, a Time axis, curved connectors, and click-to-light slice highlighting with a four-spec legend.",
+      "files": [
+        "registry/event-model-canvas/chrome.tsx"
+      ],
+      "harvestedFrom": "new — ported from an approved Claude design artifact; grounded in silo SB-11 + Dymitruk's Event Modeling"
+    }
+  ],
+  "wanted": [],
+  "outOfScope": {
+    "note": "Found during the harvest sweep and deliberately excluded — recorded so the question isn't re-litigated.",
+    "contentViz": "Charts and diagrams, not app chrome: LadderMockup, AccuracyMeterMockup, LoopDiagramMockup, BeforeAfterMockup, FailureCaseMockup, HarnessHistogramMockup, RevealMapMockup, ScoreboardMockup, RoleCardDeckMockup, DossierMockup, WorksheetMockup, FirefliesAnatomyDiagram, EntityCreationMockup.",
+    "ownProduct": "xivara/ and basin-erp/ dashboards (ProviderDashboard, PatientProfile, Schedule, OwnerDashboard, …) are mockups of Obney's own products, not third-party chrome. Different category."
+  },
+  "groupOrder": [
+    "Anthropic",
+    "OpenAI",
+    "Google",
+    "Knowledge & notes",
+    "Meetings & audio",
+    "Developer tools",
+    "AI building blocks",
+    "Computer vision",
+    "Generative AI",
+    "Comms & tracking",
+    "Creative",
+    "Frames"
+  ]
+}
